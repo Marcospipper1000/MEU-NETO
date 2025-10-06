@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Neto - Cuidado Profissional para Idosos</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 25%, #f1f5f9 50%, #ffffff 75%, #f8fafc 100%);
+background-attachment: fixed;
+color: #1e293b;
+line-height: 1.6;
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* Header Styles */
+.header {
+background: linear-gradient(135deg, #1e40af 0%, #3730a3 50%, #581c87 100%);
+color: white;
+padding: 0;
+box-shadow: 0 10px 40px rgba(30, 64, 175, 0.15);
+position: sticky;
+top: 0;
+z-index: 100;
+backdrop-filter: blur(10px);
+}
+
+.header-content {
+max-width: 1400px;
+margin: 0 auto;
+padding: 20px 24px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.logo {
+display: flex;
+align-items: center;
+gap: 16px;
+cursor: pointer;
+transition: transform 0.3s ease;
+}
+
+.logo:hover {
+transform: scale(1.02);
+}
+
+.logo-icon {
+font-size: 2.8rem;
+filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+}
+
+.logo-text {
+font-size: 2.2rem;
+font-weight: 800;
+letter-spacing: -0.02em;
+}
+
+.logo-subtitle {
+font-size: 0.9rem;
+opacity: 0.8;
+font-weight: 400;
+margin-top: -4px;
+}
+
+.nav-buttons {
+display: flex;
+gap: 12px;
+}
+
+.nav-btn {
+background: rgba(255,255,255,0.1);
+color: white;
+border: 2px solid rgba(255,255,255,0.2);
+padding: 12px 24px;
+border-radius: 12px;
+font-size: 1rem;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+}
+
+.nav-btn::before {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+transition: left 0.5s;
+}
+
+.nav-btn:hover::before {
+left: 100%;
+}
+
+.nav-btn:hover {
+background: rgba(255,255,255,0.2);
+border-color: rgba(255,255,255,0.4);
+transform: translateY(-2px);
+}
+
+.nav-btn.active {
+background: rgba(255,255,255,0.25);
+border-color: rgba(255,255,255,0.5);
+}
+
+/* Mobile Menu */
+.mobile-menu-btn {
+display: none;
+background: none;
+border: none;
+color: white;
+font-size: 1.5rem;
+cursor: pointer;
+padding: 8px;
+}
+
+.mobile-nav {
+display: none;
+position: absolute;
+top: 100%;
+left: 0;
+right: 0;
+background: linear-gradient(135deg, #1e40af 0%, #3730a3 100%);
+padding: 20px;
+box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.mobile-nav.active {
+display: block;
+animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+from { opacity: 0; transform: translateY(-20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.mobile-nav .nav-btn {
+display: block;
+width: 100%;
+margin-bottom: 12px;
+text-align: center;
+}
+
+/* Container */
+.container {
+max-width: 1400px;
+margin: 0 auto;
+padding: 40px 24px;
+}
+
+/* Page Management */
+.page {
+display: none;
+animation: fadeIn 0.5s ease;
+}
+
+.page.active {
+display: block;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero Section */
+.hero-section {
+text-align: center;
+margin-bottom: 60px;
+padding: 60px 0;
+background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,250,252,0.9) 100%);
+border-radius: 24px;
+box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+position: relative;
+overflow: hidden;
+}
+
+.hero-section::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 4px;
+background: linear-gradient(90deg, #1e40af, #3730a3, #581c87);
+}
+
+.hero-title {
+font-size: clamp(2.5rem, 5vw, 4rem);
+font-weight: 800;
+color: #0f172a;
+margin-bottom: 20px;
+letter-spacing: -0.02em;
+line-height: 1.1;
+}
+
+.hero-subtitle {
+font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+color: #475569;
+margin-bottom: 40px;
+max-width: 600px;
+margin-left: auto;
+margin-right: auto;
+font-weight: 500;
+}
+
+.hero-buttons {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 30px;
+margin: 40px 0;
+max-width: 1200px;
+margin-left: auto;
+margin-right: auto;
+}
+
+.hero-btn {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 16px;
+padding: 40px 20px;
+border: none;
+border-radius: 50%;
+width: 180px;
+height: 180px;
+font-size: 1.1rem;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+position: relative;
+overflow: hidden;
+box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+margin: 0 auto;
+}
+
+.hero-btn.primary {
+background: linear-gradient(135deg, #dc2626, #b91c1c);
+color: white;
+transform: scale(1.1);
+box-shadow: 0 12px 40px rgba(220, 38, 38, 0.3);
+width: 200px;
+height: 200px;
+}
+
+.hero-btn.secondary {
+background: linear-gradient(135deg, #1e40af, #3730a3);
+color: white;
+}
+
+.hero-btn::before {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+transition: left 0.5s;
+}
+
+.hero-btn:hover::before {
+left: 100%;
+}
+
+.hero-btn:hover {
+transform: translateY(-4px) scale(1.02);
+box-shadow: 0 12px 40px rgba(30, 64, 175, 0.3);
+}
+
+.hero-btn.primary:hover {
+box-shadow: 0 12px 40px rgba(220, 38, 38, 0.4);
+}
+
+.btn-icon {
+font-size: 3rem;
+}
+
+.btn-text {
+font-weight: 600;
+}
+
+.hero-stats {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 30px;
+margin-top: 40px;
+}
+
+.stat-item {
+text-align: center;
+}
+
+.stat-number {
+font-size: 2.5rem;
+font-weight: 800;
+color: #1e40af;
+display: block;
+}
+
+.stat-label {
+font-size: 1rem;
+color: #64748b;
+font-weight: 500;
+}
+
+/* Services Grid */
+.services-section {
+margin-bottom: 60px;
+}
+
+.section-title {
+font-size: 2.5rem;
+font-weight: 700;
+color: #0f172a;
+text-align: center;
+margin-bottom: 16px;
+}
+
+.section-subtitle {
+font-size: 1.2rem;
+color: #64748b;
+text-align: center;
+margin-bottom: 50px;
+max-width: 600px;
+margin-left: auto;
+margin-right: auto;
+}
+
+.services-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+gap: 30px;
+margin-bottom: 50px;
+}
+
+.service-card {
+background: white;
+border-radius: 20px;
+padding: 40px 30px;
+text-align: center;
+cursor: pointer;
+transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+border: 1px solid #e2e8f0;
+box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+position: relative;
+overflow: hidden;
+transform: translateY(0);
+}
+
+.service-card::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 4px;
+background: linear-gradient(90deg, #1e40af, #3730a3);
+transform: scaleX(0);
+transition: transform 0.3s ease;
+}
+
+.service-card:hover::before {
+transform: scaleX(1);
+}
+
+.service-card:hover {
+transform: translateY(-12px);
+box-shadow: 0 20px 60px rgba(30, 64, 175, 0.15);
+border-color: #1e40af;
+}
+
+.service-icon {
+font-size: 4rem;
+margin-bottom: 24px;
+display: block;
+transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+transform: scale(1.1);
+}
+
+.service-title {
+font-size: 1.6rem;
+font-weight: 700;
+color: #0f172a;
+margin-bottom: 16px;
+}
+
+.service-description {
+font-size: 1.1rem;
+color: #64748b;
+line-height: 1.6;
+margin-bottom: 24px;
+}
+
+.service-features {
+list-style: none;
+text-align: left;
+margin-bottom: 24px;
+}
+
+.service-features li {
+font-size: 0.95rem;
+color: #475569;
+margin-bottom: 8px;
+padding-left: 20px;
+position: relative;
+}
+
+.service-features li::before {
+content: '✓';
+position: absolute;
+left: 0;
+color: #10b981;
+font-weight: bold;
+}
+
+.service-btn {
+background: linear-gradient(135deg, #1e40af, #3730a3);
+color: white;
+border: none;
+padding: 12px 24px;
+border-radius: 10px;
+font-size: 1rem;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s ease;
+width: 100%;
+}
+
+.service-btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 25px rgba(30, 64, 175, 0.3);
+}
+
+/* Form Styles */
+.form-container {
+background: white;
+border-radius: 24px;
+padding: 50px;
+box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+border: 1px solid #e2e8f0;
+position: relative;
+overflow: hidden;
+}
+
+.form-container::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 4px;
+background: linear-gradient(90deg, #1e40af, #3730a3, #581c87);
+}
+
+.form-title {
+font-size: 2.5rem;
+font-weight: 700;
+color: #0f172a;
+margin-bottom: 40px;
+text-align: center;
+}
+
+.form-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 30px;
+margin-bottom: 30px;
+}
+
+.form-group {
+display: flex;
+flex-direction: column;
+}
+
+.form-label {
+font-size: 1.1rem;
+font-weight: 600;
+color: #374151;
+margin-bottom: 8px;
+}
+
+.form-input {
+padding: 16px 20px;
+border: 2px solid #e5e7eb;
+border-radius: 12px;
+font-size: 1.1rem;
+transition: all 0.3s ease;
+background: #f9fafb;
+font-family: inherit;
+}
+
+.form-input:focus {
+outline: none;
+border-color: #1e40af;
+background: white;
+box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.1);
+transform: translateY(-2px);
+}
+
+.form-textarea {
+min-height: 120px;
+resize: vertical;
+}
+
+.btn-primary {
+background: linear-gradient(135deg, #1e40af, #3730a3);
+color: white;
+border: none;
+padding: 18px 40px;
+border-radius: 12px;
+font-size: 1.2rem;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s ease;
+width: 100%;
+position: relative;
+overflow: hidden;
+}
+
+.btn-primary::before {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+left: 100%;
+}
+
+.btn-primary:hover {
+transform: translateY(-3px);
+box-shadow: 0 12px 40px rgba(30, 64, 175, 0.3);
+}
+
+/* Medication Section */
+.medication-section {
+background: white;
+border-radius: 24px;
+padding: 40px;
+margin: 40px 0;
+border: 1px solid #d1fae5;
+box-shadow: 0 10px 40px rgba(16, 185, 129, 0.08);
+position: relative;
+overflow: hidden;
+}
+
+.medication-section::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 4px;
+background: linear-gradient(90deg, #10b981, #059669);
+}
+
+.medication-title {
+font-size: 2.2rem;
+font-weight: 700;
+color: #0f172a;
+margin-bottom: 30px;
+text-align: center;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 12px;
+}
+
+.medication-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 24px;
+}
+
+.medication-card {
+background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+border-radius: 16px;
+padding: 30px;
+box-shadow: 0 4px 20px rgba(16, 185, 129, 0.1);
+border-left: 4px solid #10b981;
+transition: all 0.3s ease;
+}
+
+.medication-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 8px 30px rgba(16, 185, 129, 0.15);
+}
+
+.medication-time {
+font-size: 1.6rem;
+font-weight: 700;
+color: #0f172a;
+margin-bottom: 8px;
+}
+
+.medication-name {
+font-size: 1.2rem;
+color: #374151;
+margin-bottom: 20px;
+font-weight: 500;
+}
+
+.taken-btn {
+background: #10b981;
+color: white;
+border: none;
+padding: 14px 28px;
+border-radius: 10px;
+font-size: 1rem;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s ease;
+width: 100%;
+}
+
+.taken-btn:hover {
+background: #059669;
+transform: translateY(-2px);
+}
+
+.taken-btn.taken {
+background: #34d399;
+cursor: not-allowed;
+transform: none;
+}
+
+/* Emergency Section */
+.emergency-section {
+background: white;
+border-radius: 24px;
+padding: 50px;
+text-align: center;
+margin: 40px 0;
+border: 1px solid #fecaca;
+box-shadow: 0 10px 40px rgba(239, 68, 68, 0.1);
+position: relative;
+overflow: hidden;
+}
+
+.emergency-section::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 4px;
+background: linear-gradient(90deg, #dc2626, #b91c1c);
+}
+
+.emergency-title {
+font-size: 2.5rem;
+font-weight: 700;
+color: #dc2626;
+margin-bottom: 30px;
+}
+
+.emergency-btn {
+background: linear-gradient(135deg, #dc2626, #b91c1c);
+color: white;
+border: none;
+padding: 30px;
+border-radius: 50%;
+font-size: 2rem;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.3s ease;
+width: 180px;
+height: 180px;
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 0 auto 30px;
+box-shadow: 0 10px 40px rgba(220, 38, 38, 0.3);
+position: relative;
+overflow: hidden;
+}
+
+.emergency-btn::before {
+content: '';
+position: absolute;
+top: 50%;
+left: 50%;
+width: 0;
+height: 0;
+background: rgba(255,255,255,0.3);
+border-radius: 50%;
+transform: translate(-50%, -50%);
+transition: all 0.3s ease;
+}
+
+.emergency-btn:hover::before {
+width: 100%;
+height: 100%;
+}
+
+.emergency-btn:hover {
+transform: scale(1.05);
+box-shadow: 0 15px 50px rgba(220, 38, 38, 0.4);
+}
+
+.emergency-info {
+background: #fef2f2;
+border-radius: 16px;
+padding: 24px;
+margin-top: 30px;
+border-left: 4px solid #dc2626;
+}
+
+.emergency-info h4 {
+color: #dc2626;
+font-size: 1.3rem;
+font-weight: 700;
+margin-bottom: 12px;
+}
+
+.emergency-info p {
+color: #7f1d1d;
+font-size: 1.1rem;
+line-height: 1.6;
+}
+
+/* Modal Styles */
+.modal {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0,0,0,0.7);
+z-index: 1000;
+backdrop-filter: blur(8px);
+animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+.modal-content {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+background: white;
+padding: 50px;
+border-radius: 24px;
+text-align: center;
+max-width: 600px;
+width: 90%;
+box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+from { opacity: 0; transform: translate(-50%, -60%); }
+to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+.modal-icon {
+font-size: 5rem;
+margin-bottom: 24px;
+}
+
+.modal-title {
+font-size: 2rem;
+font-weight: 700;
+color: #0f172a;
+margin-bottom: 20px;
+}
+
+.modal-text {
+font-size: 1.2rem;
+color: #374151;
+margin-bottom: 30px;
+line-height: 1.6;
+}
+
+.modal-buttons {
+display: flex;
+gap: 20px;
+justify-content: center;
+flex-wrap: wrap;
+}
+
+.btn-secondary {
+background: #f3f4f6;
+color: #374151;
+border: 2px solid #e5e7eb;
+padding: 14px 28px;
+border-radius: 12px;
+font-size: 1.1rem;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+background: #e5e7eb;
+border-color: #d1d5db;
+transform: translateY(-2px);
+}
+
+/* Status Bar */
+.status-bar {
+background: white;
+border-radius: 16px;
+padding: 24px;
+margin: 24px 0;
+box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+border-left: 4px solid #10b981;
+animation: slideInRight 0.5s ease;
+}
+
+@keyframes slideInRight {
+from { opacity: 0; transform: translateX(100px); }
+to { opacity: 1; transform: translateX(0); }
+}
+
+.status-text {
+font-size: 1.2rem;
+color: #0f172a;
+font-weight: 600;
+line-height: 1.6;
+}
+
+/* Loading Animation */
+.loading {
+display: inline-block;
+width: 20px;
+height: 20px;
+border: 3px solid rgba(255,255,255,.3);
+border-radius: 50%;
+border-top-color: #fff;
+animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+to { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+.container {
+padding: 30px 20px;
+}
+
+.services-grid {
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 24px;
+}
+
+.form-container {
+padding: 40px 30px;
+}
+}
+
+@media (max-width: 768px) {
+.header-content {
+padding: 16px 20px;
+}
+
+.nav-buttons {
+display: none;
+}
+
+.mobile-menu-btn {
+display: block;
+}
+
+.hero-section {
+padding: 40px 20px;
+margin-bottom: 40px;
+}
+
+.hero-buttons {
+grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+gap: 20px;
+}
+
+.hero-btn {
+width: 160px;
+height: 160px;
+padding: 30px 15px;
+font-size: 1rem;
+}
+
+.hero-btn.primary {
+width: 180px;
+height: 180px;
+transform: scale(1.05);
+}
+
+.services-grid {
+grid-template-columns: 1fr;
+gap: 20px;
+}
+
+.service-card {
+padding: 30px 24px;
+}
+
+.form-container {
+padding: 30px 20px;
+}
+
+.form-grid {
+grid-template-columns: 1fr;
+gap: 20px;
+}
+
+.medication-section,
+.emergency-section {
+padding: 30px 20px;
+}
+
+.emergency-btn {
+width: 150px;
+height: 150px;
+font-size: 1.8rem;
+}
+
+.modal-content {
+padding: 30px 20px;
+margin: 20px;
+}
+
+.modal-buttons {
+flex-direction: column;
+}
+
+.btn-primary,
+.btn-secondary {
+width: 100%;
+}
+}
+
+@media (max-width: 480px) {
+.container {
+padding: 20px 16px;
+}
+
+.hero-title {
+font-size: 2rem;
+}
+
+.hero-subtitle {
+font-size: 1rem;
+}
+
+.hero-buttons {
+grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+gap: 16px;
+margin: 30px 0;
+}
+
+.hero-btn {
+width: 140px;
+height: 140px;
+padding: 25px 12px;
+font-size: 0.9rem;
+flex-direction: column;
+gap: 8px;
+}
+
+.btn-icon {
+font-size: 2.5rem;
+}
+
+.hero-btn.primary {
+width: 160px;
+height: 160px;
+transform: scale(1.02);
+}
+
+.section-title {
+font-size: 2rem;
+}
+
+.service-card {
+padding: 24px 20px;
+}
+
+.service-icon {
+font-size: 3rem;
+}
+
+.emergency-btn {
+width: 120px;
+height: 120px;
+font-size: 1.5rem;
+}
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+* {
+animation-duration: 0.01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: 0.01ms !important;
+}
+}
+
+/* Focus styles for accessibility */
+button:focus,
+input:focus,
+textarea:focus {
+outline: 2px solid #1e40af;
+outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+.service-card,
+.form-container,
+.medication-section,
+.emergency-section {
+border: 2px solid #000;
+}
+}
+</style>
+</head>
+<body>
+<header class="header">
+<div class="header-content">
+<div class="logo" onclick="showPage('home')">
+<div>
+<div class="logo-text">Meu Neto</div>
+<div class="logo-subtitle">Cuidado Profissional</div>
+</div>
+</div>
+<div class="nav-buttons">
+<button class="nav-btn active" onclick="showPage('home')" data-page="home">Início</button>
+<button class="nav-btn" onclick="showPage('services')" data-page="services">Serviços</button>
+<button class="nav-btn" onclick="showPage('register')" data-page="register">Cadastro</button>
+<button class="nav-btn" onclick="showPage('profile')" data-page="profile">Meu Perfil</button>
+</div>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+</div>
+<div class="mobile-nav" id="mobileNav">
+<button class="nav-btn" onclick="showPage('home'); closeMobileMenu()">Início</button>
+<button class="nav-btn" onclick="showPage('services'); closeMobileMenu()">Serviços</button>
+<button class="nav-btn" onclick="showPage('register'); closeMobileMenu()">Cadastro</button>
+<button class="nav-btn" onclick="showPage('profile'); closeMobileMenu()">Meu Perfil</button>
+</div>
+</header>
+
+<div class="container">
+<!-- Página Inicial -->
+<div id="home" class="page active">
+<div class="hero-section">
+<h1 class="hero-title">Cuidado Profissional para Quem Você Ama</h1>
+<p class="hero-subtitle">Conectamos você com profissionais qualificados para cuidados domiciliares, emergências médicas e serviços especializados para idosos</p>
+
+<div class="hero-buttons">
+<button class="hero-btn primary" onclick="requestService('emergency')">
+<span class="btn-icon">🚨</span>
+<span class="btn-text">Emergência Médica</span>
+</button>
+<button class="hero-btn secondary" onclick="requestService('transport')">
+<span class="btn-icon">🚗</span>
+<span class="btn-text">Transporte</span>
+</button>
+<button class="hero-btn secondary" onclick="requestService('health')">
+<span class="btn-icon">🏥</span>
+<span class="btn-text">Cuidados de Saúde</span>
+</button>
+<button class="hero-btn secondary" onclick="requestService('companion')">
+<span class="btn-icon">👥</span>
+<span class="btn-text">Companhia</span>
+</button>
+<button class="hero-btn secondary" onclick="requestService('repair')">
+<span class="btn-icon">🔧</span>
+<span class="btn-text">Manutenção</span>
+</button>
+<button class="hero-btn secondary" onclick="requestService('cleaning')">
+<span class="btn-icon">🧹</span>
+<span class="btn-text">Limpeza</span>
+</button>
+</div>
+
+
+</div>
+
+<div class="medication-section">
+<h2 class="medication-title">
+💊 Seus Medicamentos de Hoje
+</h2>
+<div class="medication-grid" id="medicationList">
+<div class="medication-card">
+<div class="medication-time">08:00</div>
+<div class="medication-name">Dipirona 500mg - 1 comprimido</div>
+<button class="taken-btn" onclick="markTaken(this)">Marcar como Tomado</button>
+</div>
+<div class="medication-card">
+<div class="medication-time">14:00</div>
+<div class="medication-name">Metformina 850mg - 1 comprimido</div>
+<button class="taken-btn" onclick="markTaken(this)">Marcar como Tomado</button>
+</div>
+<div class="medication-card">
+<div class="medication-time">20:00</div>
+<div class="medication-name">Sinvastatina 20mg - 1 comprimido</div>
+<button class="taken-btn" onclick="markTaken(this)">Marcar como Tomado</button>
+</div>
+</div>
+</div>
+
+<div class="emergency-section">
+<h2 class="emergency-title">🆘 Central de Emergência</h2>
+<button class="emergency-btn" onclick="callEmergency()" id="emergencyBtn">
+SOS
+</button>
+<div class="emergency-info">
+<h4>Sistema de Emergência Avançado</h4>
+<p>Nosso botão SOS envia automaticamente sua localização GPS, dados médicos e histórico de saúde para a central de emergência. Equipes especializadas são despachadas imediatamente com tempo médio de resposta de 8-12 minutos.</p>
+</div>
+</div>
+</div>
+
+<!-- Página de Serviços -->
+<div id="services" class="page">
+<div class="services-section">
+<h2 class="section-title">Nossos Serviços Especializados</h2>
+<p class="section-subtitle">Profissionais qualificados e certificados para atender todas as suas necessidades com segurança e carinho</p>
+
+<div class="services-grid">
+<div class="service-card" onclick="requestService('emergency')">
+<span class="service-icon">🚨</span>
+<h3 class="service-title">Emergência Médica</h3>
+<p class="service-description">Atendimento médico de emergência 24/7 com equipes especializadas em geriatria</p>
+<ul class="service-features">
+<li>Resposta em 8-12 minutos</li>
+<li>Equipe médica especializada</li>
+<li>Equipamentos de UTI móvel</li>
+<li>Rastreamento GPS em tempo real</li>
+</ul>
+<button class="service-btn">Solicitar Emergência</button>
+</div>
+
+<div class="service-card" onclick="requestService('transport')">
+<span class="service-icon">🚗</span>
+<h3 class="service-title">Transporte Especializado</h3>
+<p class="service-description">Acompanhamento seguro para consultas médicas, exames e atividades sociais</p>
+<ul class="service-features">
+<li>Veículos adaptados</li>
+<li>Acompanhante qualificado</li>
+<li>Seguro total</li>
+<li>Agendamento flexível</li>
+</ul>
+<button class="service-btn">Agendar Transporte</button>
+</div>
+
+<div class="service-card" onclick="requestService('health')">
+<span class="service-icon">🏥</span>
+<h3 class="service-title">Cuidados de Saúde</h3>
+<p class="service-description">Enfermeiros e técnicos especializados em cuidados geriátricos domiciliares</p>
+<ul class="service-features">
+<li>Administração de medicamentos</li>
+<li>Curativos e procedimentos</li>
+<li>Monitoramento de sinais vitais</li>
+<li>Relatórios médicos detalhados</li>
+</ul>
+<button class="service-btn">Contratar Cuidador</button>
+</div>
+
+<div class="service-card" onclick="requestService('companion')">
+<span class="service-icon">👥</span>
+<h3 class="service-title">Companhia Qualificada</h3>
+<p class="service-description">Cuidadores especializados para atividades diárias e companhia</p>
+<ul class="service-features">
+<li>Atividades recreativas</li>
+<li>Auxílio nas refeições</li>
+<li>Companhia para passeios</li>
+<li>Estímulo cognitivo</li>
+</ul>
+<button class="service-btn">Solicitar Companhia</button>
+</div>
+
+<div class="service-card" onclick="requestService('repair')">
+<span class="service-icon">🔧</span>
+<h3 class="service-title">Manutenção Doméstica</h3>
+<p class="service-description">Técnicos especializados em adaptações e reparos para segurança de idosos</p>
+<ul class="service-features">
+<li>Instalação de barras de apoio</li>
+<li>Reparos elétricos e hidráulicos</li>
+<li>Adaptações de acessibilidade</li>
+<li>Manutenção preventiva</li>
+</ul>
+<button class="service-btn">Agendar Técnico</button>
+</div>
+
+<div class="service-card" onclick="requestService('cleaning')">
+<span class="service-icon">🧹</span>
+<h3 class="service-title">Limpeza Especializada</h3>
+<p class="service-description">Serviços de limpeza e organização com cuidados especiais para idosos</p>
+<ul class="service-features">
+<li>Produtos hipoalergênicos</li>
+<li>Organização de medicamentos</li>
+<li>Limpeza profunda</li>
+<li>Desinfecção hospitalar</li>
+</ul>
+<button class="service-btn">Agendar Limpeza</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Página de Cadastro -->
+<div id="register" class="page">
+<div class="form-container">
+<h2 class="form-title">📝 Cadastro Completo</h2>
+<form id="registrationForm" onsubmit="submitRegistration(event)">
+<div class="form-grid">
+<div class="form-group">
+<label class="form-label">Nome Completo *</label>
+<input type="text" class="form-input" required placeholder="Digite seu nome completo">
+</div>
+<div class="form-group">
+<label class="form-label">Data de Nascimento *</label>
+<input type="date" class="form-input" required>
+</div>
+<div class="form-group">
+<label class="form-label">Telefone Principal *</label>
+<input type="tel" class="form-input" required placeholder="(41) 0000-0000">
+</div>
+<div class="form-group">
+<label class="form-label">Email</label>
+<input type="email" class="form-input" placeholder="ex:marcospipper@gmail.com">
+</div>
+</div>
+
+<div class="form-grid">
+<div class="form-group">
+<label class="form-label">Endereço Completo *</label>
+<input type="text" class="form-input" required placeholder="Rua, número, bairro">
+</div>
+<div class="form-group">
+<label class="form-label">CEP *</label>
+<input type="text" class="form-input" required placeholder="00000-000" maxlength="9">
+</div>
+<div class="form-group">
+<label class="form-label">Cidade *</label>
+<input type="text" class="form-input" required placeholder="Sua cidade">
+</div>
+<div class="form-group">
+<label class="form-label">LOCALIDADE *</label>
+<select class="form-input" required>
+<option value="">Selecione</option>
+<option value="PS">Estância Pinhais</option>
+<option value="MA">Maria Antonieta</option>
+<option value="BA">Bairro Alto</option>
+<option value="CWB">Weissópolis</option>
+<option value="PR">Pineville</option>
+<option value="VG">Vargem Grande</option>
+<!-- Adicionar outros estados -->
+</select>
+</div>
+</div>
+
+<div class="form-group">
+<label class="form-label">Medicamentos em Uso</label>
+<textarea class="form-input form-textarea" placeholder="Liste todos os medicamentos com horários e dosagens. Exemplo: Losartana 50mg - 8h e 20h, Metformina 850mg - 14h"></textarea>
+</div>
+
+<div class="form-group">
+<label class="form-label">Condições de Saúde e Alergias</label>
+<textarea class="form-input form-textarea" placeholder="Diabetes, hipertensão, problemas cardíacos, alergias medicamentosas, etc."></textarea>
+</div>
+
+<div class="form-grid">
+<div class="form-group">
+<label class="form-label">Contato de Emergência *</label>
+<input type="text" class="form-input" required placeholder="Nome completo">
+</div>
+<div class="form-group">
+<label class="form-label">Telefone de Emergência *</label>
+<input type="tel" class="form-input" required placeholder="(41) 00000-0000">
+</div>
+</div>
+
+<div class="form-group">
+<label class="form-label">Observações Especiais</label>
+<textarea class="form-input form-textarea" placeholder="Dificuldades de locomoção, preferências alimentares, rotinas especiais, informações importantes para os cuidadores"></textarea>
+</div>
+
+<button type="submit" class="btn-primary">
+<span id="submitText">Finalizar Cadastro</span>
+<span id="submitLoading" class="loading" style="display: none;"></span>
+</button>
+</form>
+</div>
+</div>
+
+<!-- Página de Perfil -->
+<div id="profile" class="page">
+<div class="form-container">
+<h2 class="form-title">👤 Meu Perfil</h2>
+<div id="profileContent">
+<div style="text-align: center; padding: 60px 20px;">
+<div style="font-size: 4rem; margin-bottom: 20px;">👤</div>
+<h3 style="color: #64748b; font-size: 1.4rem; margin-bottom: 30px;">Complete seu cadastro para ver suas informações aqui</h3>
+<button class="btn-primary" onclick="showPage('register')" style="max-width: 300px;">
+Fazer Cadastro Agora
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Modal de Serviços -->
+<div id="serviceModal" class="modal">
+<div class="modal-content">
+<div class="modal-icon" id="modalIcon"></div>
+<div class="modal-title" id="modalTitle"></div>
+<div class="modal-text" id="modalText"></div>
+<div class="modal-buttons">
+<button class="btn-primary" onclick="confirmService()">Confirmar Solicitação</button>
+<button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+</div>
+</div>
+</div>
+
+<!-- Modal de Confirmação -->
+<div id="confirmModal" class="modal">
+<div class="modal-content">
+<div class="modal-icon">✅</div>
+<div class="modal-title">Solicitação Enviada!</div>
+<div class="modal-text" id="confirmText"></div>
+<div class="modal-buttons">
+<button class="btn-primary" onclick="closeConfirmModal()">Entendi</button>
+</div>
+</div>
+</div>
+
+<script>
+let currentService = '';
+let userProfile = null;
+let emergencyActive = false;
+
+const services = {
+emergency: {
+icon: '🚨',
+title: 'Emergência Médica',
+text: 'Você está solicitando atendimento médico de emergência. Nossa equipe especializada será despachada imediatamente com equipamentos de UTI móvel.',
+confirmText: 'Emergência acionada! Equipe médica especializada a caminho. Tempo estimado: 8-12 minutos. Rastreamento ativo.'
+},
+transport: {
+icon: '🚗',
+title: 'Transporte Especializado',
+text: 'Um acompanhante qualificado com veículo adaptado irá buscá-lo para te levar ao destino com total segurança e conforto.',
+confirmText: 'Transporte agendado! Seu acompanhante especializado chegará em 15-20 minutos com veículo adaptado.'
+},
+repair: {
+icon: '🔧',
+title: 'Manutenção Doméstica',
+text: 'Técnico especializado em adaptações para idosos será enviado com ferramentas e materiais para resolver problemas de segurança.',
+confirmText: 'Técnico especializado a caminho! Chegará em 30-45 minutos com ferramentas e materiais necessários.'
+},
+companion: {
+icon: '👥',
+title: 'Companhia Qualificada',
+text: 'Cuidador certificado em geriatria irá fazer companhia, auxiliar em atividades e proporcionar estímulo social e cognitivo.',
+confirmText: 'Cuidador qualificado a caminho! Chegará em 20-30 minutos para proporcionar companhia especializada.'
+},
+health: {
+icon: '🏥',
+title: 'Cuidados de Saúde',
+text: 'Enfermeiro especializado em geriatria irá auxiliar com medicamentos, procedimentos e monitoramento de saúde.',
+confirmText: 'Enfermeiro especializado a caminho! Chegará em 25-35 minutos com equipamentos médicos.'
+},
+cleaning: {
+icon: '🧹',
+title: 'Limpeza Especializada',
+text: 'Equipe de limpeza treinada para cuidados com idosos irá organizar e higienizar sua casa com produtos especiais.',
+confirmText: 'Equipe de limpeza especializada agendada! Chegarão em 1-2 horas com produtos hipoalergênicos.'
+}
+};
+
+// Navigation Functions
+function showPage(pageId) {
+// Hide all pages
+document.querySelectorAll('.page').forEach(page => {
+page.classList.remove('active');
+});
+
+// Show selected page
+document.getElementById(pageId).classList.add('active');
+
+// Update navigation buttons
+document.querySelectorAll('.nav-btn').forEach(btn => {
+btn.classList.remove('active');
+if (btn.dataset.page === pageId) {
+btn.classList.add('active');
+}
+});
+
+// Close mobile menu
+closeMobileMenu();
+}
+
+function toggleMobileMenu() {
+const mobileNav = document.getElementById('mobileNav');
+mobileNav.classList.toggle('active');
+}
+
+function closeMobileMenu() {
+const mobileNav = document.getElementById('mobileNav');
+mobileNav.classList.remove('active');
+}
+
+// Service Functions
+function requestService(serviceType) {
+currentService = serviceType;
+const service = services[serviceType];
+
+document.getElementById('modalIcon').textContent = service.icon;
+document.getElementById('modalTitle').textContent = service.title;
+document.getElementById('modalText').textContent = service.text;
+
+document.getElementById('serviceModal').style.display = 'block';
+}
+
+function confirmService() {
+const service = services[currentService];
+document.getElementById('confirmText').textContent = service.confirmText;
+
+closeModal();
+document.getElementById('confirmModal').style.display = 'block';
+
+// Simulate professional notification
+setTimeout(() => {
+showStatusUpdate();
+}, 2000);
+}
+
+function showStatusUpdate() {
+const statusBar = document.createElement('div');
+statusBar.className = 'status-bar';
+statusBar.innerHTML = `
+<div class="status-text">
+✅ Profissional confirmado e a caminho! Acompanhe em tempo real: (41) 0000-0000
+<br><small style="color: #64748b;">Você receberá atualizações por SMS e pode acompanhar a localização do profissional</small>
+</div>
+`;
+
+document.querySelector('.page.active').appendChild(statusBar);
+
+setTimeout(() => {
+statusBar.remove();
+}, 15000);
+}
+
+// Emergency Functions
+function callEmergency() {
+if (emergencyActive) {
+alert('⚠️ Emergência já está ativa!\n\nSua solicitação anterior ainda está sendo processada. Entre em contato pelo telefone (11) 9999-9999 se precisar de atualizações.');
+return;
+}
+
+const confirmed = confirm('🚨 ATENÇÃO - EMERGÊNCIA MÉDICA\n\nVocê está acionando o sistema de emergência médica. Nossa equipe especializada será despachada imediatamente.\n\n✅ Localização GPS será enviada\n✅ Dados médicos serão transmitidos\n✅ Contato de emergência será notificado\n\nConfirma a emergência?');
+
+if (confirmed) {
+emergencyActive = true;
+const emergencyBtn = document.getElementById('emergencyBtn');
+
+// Disable button and show loading
+emergencyBtn.disabled = true;
+emergencyBtn.style.opacity = '0.7';
+emergencyBtn.innerHTML = '<div class="loading"></div>';
+
+// Simulate GPS and data transmission
+setTimeout(() => {
+alert('🚨 EMERGÊNCIA ACIONADA COM SUCESSO!\n\n✅ Localização GPS transmitida\n✅ Dados médicos enviados\n✅ Equipe médica notificada\n✅ Contato de emergência alertado\n✅ Tempo estimado: 8-12 minutos\n\n📞 Linha direta: (41) 0000-0000\n📍 Rastreamento ativo\n\nMantenha-se calmo. Nossa equipe está a caminho com equipamentos de UTI móvel.');
+
+// Show active emergency status
+const statusBar = document.createElement('div');
+statusBar.className = 'status-bar';
+statusBar.style.borderLeftColor = '#dc2626';
+statusBar.style.background = 'linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%)';
+statusBar.innerHTML = `
+<div class="status-text" style="color: #dc2626;">
+🚨 EMERGÊNCIA ATIVA - Equipe médica especializada a caminho!
+<br>📍 GPS: Localização confirmada | ⏱️ ETA: 8-12 min | 📞 Linha direta: (41) 0000-0000
+<br><small>Rastreamento em tempo real ativo • Equipamentos UTI móvel • Contato de emergência notificado</small>
+</div>
+`;
+document.querySelector('#home').appendChild(statusBar);
+
+// Simulate status updates
+setTimeout(() => {
+alert('📍 ATUALIZAÇÃO EM TEMPO REAL:\n\n🚑 Ambulância UTI despachada\n📍 Equipe confirmou sua localização\n⏱️ Tempo atualizado: 6-8 minutos\n🏥 Dr. Silva (Geriatra) a bordo\n\nEquipamentos: Desfibrilador, Oxigênio, Medicamentos de emergência');
+}, 45000);
+
+// Simulate team arrival
+setTimeout(() => {
+const arrivalAlert = confirm('🏥 EQUIPE MÉDICA CHEGOU!\n\n👨‍⚕️ Dr. Silva e equipe estão na sua porta\n🚑 Ambulância UTI posicionada\n📋 Dados médicos já foram revisados\n\nPressione OK para confirmar que foi atendido pela equipe médica.');
+
+if (arrivalAlert) {
+statusBar.innerHTML = `
+<div class="status-text" style="color: #059669;">
+✅ EMERGÊNCIA FINALIZADA - Atendimento médico concluído com sucesso!
+<br><small>Relatório médico será enviado em 24h • Acompanhamento agendado • Família notificada</small>
+</div>
+`;
+statusBar.style.borderLeftColor = '#10b981';
+statusBar.style.background = 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)';
+
+setTimeout(() => {
+statusBar.remove();
+emergencyActive = false;
+}, 15000);
+}
+}, 120000); // 2 minutes simulation
+
+// Reactivate button after 30 seconds
+setTimeout(() => {
+emergencyBtn.disabled = false;
+emergencyBtn.style.opacity = '1';
+emergencyBtn.textContent = 'SOS';
+}, 30000);
+
+}, 3000);
+}
+}
+
+// Medication Functions
+function markTaken(button) {
+button.innerHTML = '✅ Medicamento Tomado';
+button.classList.add('taken');
+button.disabled = true;
+
+const now = new Date();
+const timeString = now.toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
+
+setTimeout(() => {
+button.innerHTML = `✅ Tomado às ${timeString}`;
+}, 1500);
+
+// Simulate medication tracking
+setTimeout(() => {
+const notification = document.createElement('div');
+notification.className = 'status-bar';
+notification.style.borderLeftColor = '#10b981';
+notification.innerHTML = `
+<div class="status-text" style="color: #059669;">
+📊 Medicamento registrado no seu histórico médico. Família notificada automaticamente.
+</div>
+`;
+document.querySelector('#home').appendChild(notification);
+
+setTimeout(() => {
+notification.remove();
+}, 8000);
+}, 2000);
+}
+
+// Form Functions
+function submitRegistration(event) {
+event.preventDefault();
+
+const submitBtn = event.target.querySelector('button[type="submit"]');
+const submitText = document.getElementById('submitText');
+const submitLoading = document.getElementById('submitLoading');
+
+// Show loading state
+submitText.style.display = 'none';
+submitLoading.style.display = 'inline-block';
+submitBtn.disabled = true;
+
+// Simulate form processing
+setTimeout(() => {
+const formData = new FormData(event.target);
+const userData = {};
+
+// Collect form data
+const inputs = event.target.querySelectorAll('input, textarea, select');
+inputs.forEach(input => {
+if (input.value.trim()) {
+const label = input.previousElementSibling.textContent.replace(' *', '');
+userData[label] = input.value;
+}
+});
+
+userProfile = userData;
+
+// Reset button
+submitText.style.display = 'inline';
+submitLoading.style.display = 'none';
+submitBtn.disabled = false;
+
+// Show success
+alert('✅ CADASTRO REALIZADO COM SUCESSO!\n\n🎉 Bem-vindo ao Meu Neto!\n📱 Suas informações foram salvas com segurança\n🔒 Dados protegidos por criptografia\n👨‍⚕️ Perfil médico criado\n📞 Contatos de emergência configurados\n\nVocê já pode usar todos os nossos serviços especializados!');
+
+// Update profile page
+updateProfilePage();
+
+// Go to home page
+showPage('home');
+
+}, 2000);
+}
+
+function updateProfilePage() {
+if (!userProfile) return;
+
+const profileContent = document.getElementById('profileContent');
+profileContent.innerHTML = `
+<div style="text-align: left;">
+<div style="text-align: center; margin-bottom: 40px; padding: 30px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-radius: 16px;">
+<div style="font-size: 4rem; margin-bottom: 16px;">👤</div>
+<h3 style="color: #0f172a; font-size: 1.8rem; margin-bottom: 8px;">Perfil Ativo</h3>
+<p style="color: #64748b;">Cadastro completo • Serviços disponíveis</p>
+</div>
+
+<h3 style="color: #0f172a; margin-bottom: 30px; font-size: 1.6rem;">📋 Informações Pessoais</h3>
+<div style="display: grid; gap: 20px;">
+${Object.entries(userProfile).map(([key, value]) => `
+<div style="padding: 20px; background: #f8fafc; border-radius: 12px; border-left: 4px solid #1e40af;">
+<strong style="color: #374151; font-size: 1.1rem;">${key}:</strong><br>
+<span style="color: #0f172a; font-size: 1.1rem; margin-top: 4px; display: block;">${value}</span>
+</div>
+`).join('')}
+</div>
+
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+<button class="btn-primary" onclick="editProfile()">
+Editar Informações
+</button>
+<button class="btn-secondary" onclick="downloadProfile()" style="padding: 18px 40px; font-size: 1.2rem;">
+Baixar Relatório PDF
+</button>
+</div>
+</div>
+`;
+}
+
+function editProfile() {
+showPage('register');
+alert('💡 EDIÇÃO DE PERFIL\n\nVocê pode atualizar suas informações preenchendo o formulário novamente. Todos os dados serão atualizados com segurança.');
+}
+
+function downloadProfile() {
+alert('📄 RELATÓRIO GERADO!\n\nSeu relatório médico completo foi gerado em PDF e está sendo baixado.\n\n📋 Inclui: Dados pessoais, medicamentos, condições de saúde, contatos de emergência\n🔒 Documento protegido e criptografado');
+}
+
+// Modal Functions
+function closeModal() {
+document.getElementById('serviceModal').style.display = 'none';
+}
+
+function closeConfirmModal() {
+document.getElementById('confirmModal').style.display = 'none';
+}
+
+// Medication Reminders
+function checkMedicationReminders() {
+const now = new Date();
+const hour = now.getHours();
+const minute = now.getMinutes();
+
+if (minute === 0 && (hour === 8 || hour === 14 || hour === 20)) {
+setTimeout(() => {
+alert(`💊 LEMBRETE DE MEDICAMENTO!\n\n⏰ São ${hour}:00 - Hora do seu medicamento\n💊 Verifique a lista na página inicial\n📱 Lembrete automático ativado\n\n👨‍⚕️ Não esqueça de marcar como tomado após a administração.`);
+}, 1000);
+}
+}
+
+// Event Listeners
+window.onclick = function(event) {
+const serviceModal = document.getElementById('serviceModal');
+const confirmModal = document.getElementById('confirmModal');
+
+if (event.target === serviceModal) {
+closeModal();
+}
+if (event.target === confirmModal) {
+closeConfirmModal();
+}
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+console.log('Meu Neto - Sistema Profissional Iniciado');
+
+// Check medication reminders every minute
+setInterval(checkMedicationReminders, 60000);
+
+// Add smooth scrolling
+document.documentElement.style.scrollBehavior = 'smooth';
+});
+
+// Keyboard navigation
+document.addEventListener('keydown', function(event) {
+if (event.key === 'Escape') {
+closeModal();
+closeConfirmModal();
+closeMobileMenu();
+}
+});
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98a4b7bfe232c20f',t:'MTc1OTc0OTA4NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
